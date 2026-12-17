@@ -8,7 +8,7 @@ Argo CD deploys **only** from this repository. Application source code lives in 
 | `apps/sc-app/` | Kustomize app: namespace, Deployment, Service. The image digest is set in `kustomization.yaml` | Argo CD (Application `sc-app`) |
 | `argocd/` | Argo CD `Application` objects | `kubectl apply` (bootstrap, once) |
 | `platform/kyverno/` | Kyverno `ImageValidatingPolicy` that verifies signature, SLSA provenance and SBOM | `kubectl apply` (for now) |
-| `.github/workflows/validate.yml` | Renders every app with Kustomize and rejects our images unless pinned by digest | GitHub Actions on every PR |
+| `.github/workflows/validate.yml` | Renders every app with Kustomize, check with Kubeconfig and rejects images unless pinned by digest | GitHub Actions on every PR |
 
 ## How a release reaches the cluster
 
