@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sc-app
+  namespace: sc-app
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.10.241
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: sc-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

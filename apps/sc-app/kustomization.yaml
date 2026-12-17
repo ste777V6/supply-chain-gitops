@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+images:
+  - name: ghcr.io/ste777v6/supply-chain
+    digest: sha256:a5e264c67111107f157753b11d92794a938a05db88def52d6885d66cf349901e
